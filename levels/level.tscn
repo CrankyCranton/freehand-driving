@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b102t46wsuadd"]
+
+[ext_resource type="PackedScene" uid="uid://b8yhf6psaaasb" path="res://car/car_vehicle_body.tscn" id="1_80vhd"]
+[ext_resource type="MeshLibrary" uid="uid://sikuf08gbllg" path="res://levels/tiles.meshlib" id="1_cwqvt"]
+[ext_resource type="Texture2D" uid="uid://cylblx7l4q5r2" path="res://assets/kenney_car-kit/Preview.png" id="1_hjsbj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_80vhd"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_hjsbj"]
+sky_material = SubResource("ProceduralSkyMaterial_80vhd")
+
+[sub_resource type="Environment" id="Environment_cwqvt"]
+background_mode = 2
+sky = SubResource("Sky_hjsbj")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cwqvt"]
+albedo_texture = ExtResource("1_hjsbj")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hjsbj"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwqvt"]
+size = Vector3(20, 0.001, 20)
+
+[node name="Level" type="Node3D" unique_id=1975182912]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=915692516]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1528088447]
+environment = SubResource("Environment_cwqvt")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1244432998]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+mesh_library = ExtResource("1_cwqvt")
+cell_size = Vector3(0.5, 0.5, 0.5)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65536, 65528, 1048602, 65535, 65532, 1048625, 65535, 65535, 1048640, 65535, 1, 1048640, 65535, 3, 1048640, 65535, 5, 1048640, 65539, 65527, 1441807, 65538, 65524, 1441816, 65538, 65520, 1441816)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=916011959]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=473884288]
+material_override = SubResource("StandardMaterial3D_cwqvt")
+mesh = SubResource("PlaneMesh_hjsbj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2055728859]
+shape = SubResource("BoxShape3D_cwqvt")
+
+[node name="CarVehicleBody" parent="." unique_id=1160486589 instance=ExtResource("1_80vhd")]
