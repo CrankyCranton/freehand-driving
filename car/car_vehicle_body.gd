@@ -1,6 +1,8 @@
 extends VehicleBody3D
 
 
+signal crashed
+
 const BRAKE_RELAX_MARGIN := 0.1
 
 # X is the car's current MPH, Y is the engine force to apply
@@ -36,3 +38,8 @@ func get_mph() -> float:
 			var c: float = TAU * child.wheel_radius
 			avg_mph += child.get_rpm() * c / M_IN_ML * MIN_IN_HR
 	return avg_mph / wheels
+
+
+func crash() -> void:
+	freeze = true
+	crashed.emit()

@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://bk7rglelglt2"]
+
+[node name="Camera" type="Camera3D" unique_id=600573638]
+current = true
