@@ -1,6 +1,11 @@
 extends Node
 
+
 var click_sound := AudioStreamPlayer.new()
+# TODO Move to a save script
+var render_scale := 1.0
+var fullscreen := false
+
 
 func _ready() -> void:
 	add_child(click_sound)

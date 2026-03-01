@@ -43,6 +43,15 @@ fog_depth_begin = 50.0
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_vnv7o"]
 radius = 0.2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_safpt"]
+albedo_color = Color(0.6156, 0.6637333, 0.76, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gjl0y"]
+material = SubResource("StandardMaterial3D_safpt")
+size = Vector2(1000, 1000)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_safpt"]
+
 [sub_resource type="Curve3D" id="Curve3D_safpt"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 32, 0, 98, 0, 0, 0, 0, 0, 0, 32, 0, -157),
@@ -56,15 +65,6 @@ _data = {
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_safpt"]
-albedo_color = Color(0.6156, 0.6637333, 0.76, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_gjl0y"]
-material = SubResource("StandardMaterial3D_safpt")
-size = Vector2(1000, 1000)
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_safpt"]
 
 [sub_resource type="Curve3D" id="Curve3D_gjl0y"]
 _data = {
@@ -491,18 +491,6 @@ shape = SubResource("CylinderShape3D_vnv7o")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 258, 1, -46)
 shape = SubResource("CylinderShape3D_vnv7o")
 
-[node name="CarPath" parent="." unique_id=1497805979 instance=ExtResource("4_5mrsh")]
-curve = SubResource("Curve3D_safpt")
-initial_cars = 15
-spawn_spacing = 5.0
-max_spawn_time = 5.0
-
-[node name="CarPath2" parent="." unique_id=1660998659 instance=ExtResource("4_5mrsh")]
-curve = SubResource("Curve3D_5mrsh")
-initial_cars = 15
-spawn_spacing = 5.0
-max_spawn_time = 5.0
-
 [node name="Floor" type="StaticBody3D" parent="." unique_id=496471075]
 collision_mask = 3
 
@@ -514,20 +502,6 @@ mesh = SubResource("PlaneMesh_gjl0y")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=863834729]
 shape = SubResource("WorldBoundaryShape3D_safpt")
 
-[node name="CarPath3" parent="." unique_id=698630373 instance=ExtResource("4_5mrsh")]
-curve = SubResource("Curve3D_gjl0y")
-speed_scale = 2.0
-initial_cars = 30
-min_spawn_time = 0.5
-max_spawn_time = 5.0
-
-[node name="CarPath4" parent="." unique_id=799934118 instance=ExtResource("4_5mrsh")]
-curve = SubResource("Curve3D_vnv7o")
-speed_scale = 2.0
-initial_cars = 30
-min_spawn_time = 0.5
-max_spawn_time = 5.0
-
 [node name="construction-barrier2" parent="." unique_id=747841793 instance=ExtResource("7_vnv7o")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 266, 0, -48)
 
@@ -537,31 +511,49 @@ transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 266, 0, -50)
 [node name="construction-barrier4" parent="." unique_id=1199749739 instance=ExtResource("7_vnv7o")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 266, 0, -52)
 
+[node name="CarPath" parent="." unique_id=1497805979 instance=ExtResource("4_5mrsh")]
+curve = SubResource("Curve3D_safpt")
+spawn_spacing = 5.0
+max_spawn_time = 5.0
+
+[node name="CarPath2" parent="." unique_id=1660998659 instance=ExtResource("4_5mrsh")]
+curve = SubResource("Curve3D_5mrsh")
+spawn_spacing = 5.0
+max_spawn_time = 5.0
+
+[node name="CarPath3" parent="." unique_id=698630373 instance=ExtResource("4_5mrsh")]
+curve = SubResource("Curve3D_gjl0y")
+speed_scale = 2.0
+min_spawn_time = 0.5
+max_spawn_time = 5.0
+
+[node name="CarPath4" parent="." unique_id=799934118 instance=ExtResource("4_5mrsh")]
+curve = SubResource("Curve3D_vnv7o")
+speed_scale = 2.0
+min_spawn_time = 0.5
+max_spawn_time = 5.0
+
 [node name="CarPath5" parent="." unique_id=1946991830 instance=ExtResource("4_5mrsh")]
 curve = SubResource("Curve3D_d5x7l")
 speed_scale = 2.0
-initial_cars = 40
 min_spawn_time = 0.5
 max_spawn_time = 2.0
 
 [node name="CarPath6" parent="." unique_id=864040155 instance=ExtResource("4_5mrsh")]
 curve = SubResource("Curve3D_rtcij")
 speed_scale = 2.0
-initial_cars = 40
 min_spawn_time = 0.5
 max_spawn_time = 2.0
 
 [node name="CarPath7" parent="." unique_id=2051596142 instance=ExtResource("4_5mrsh")]
 curve = SubResource("Curve3D_ukwr8")
 speed_scale = 1.5
-initial_cars = 80
 min_spawn_time = 0.5
 max_spawn_time = 8.0
 
 [node name="CarPath9" parent="." unique_id=674971487 instance=ExtResource("4_5mrsh")]
 curve = SubResource("Curve3D_hy0rb")
 speed_scale = 1.5
-initial_cars = 80
 min_spawn_time = 0.5
 max_spawn_time = 8.0
 
