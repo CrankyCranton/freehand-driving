@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b5q2t7ahsco7e"]
+
+[ext_resource type="Texture2D" uid="uid://dfj36r20cds6m" path="res://assets/cars/Textures/colormap.png" id="1_dg24b"]
+
+[resource]
+resource_name = "colormap"
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("1_dg24b")
+roughness = 0.0

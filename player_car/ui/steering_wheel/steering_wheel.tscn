@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dngmcymryavxh"]
+
+[ext_resource type="Texture2D" uid="uid://cklghegqxf3ym" path="res://assets/car_controls.svg" id="1_eyynn"]
+[ext_resource type="BitMap" uid="uid://yp6xm1ql0oje" path="res://assets/steering_wheel_bitmap.svg" id="2_7nomt"]
+[ext_resource type="Script" uid="uid://bukfvvhhy6vyk" path="res://player_car/ui/steering_wheel/steering_wheel.gd" id="3_r21mo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdyrw"]
+atlas = ExtResource("1_eyynn")
+region = Rect2(71, 46, 487, 485)
+margin = Rect2(78.5, 78.5, 157, 157)
+
+[node name="SteeringWheel" type="TextureButton" unique_id=1658978051]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -322.0
+offset_top = -314.0
+offset_right = 322.0
+offset_bottom = 328.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+button_mask = 3
+texture_normal = SubResource("AtlasTexture_rdyrw")
+texture_click_mask = ExtResource("2_7nomt")
+script = ExtResource("3_r21mo")
+property_path = NodePath("rotation")
+max_range = 120.0
+min_range = -120.0
+reset_speed = 30.0

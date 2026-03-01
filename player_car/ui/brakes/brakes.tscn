@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5x2odw4bwdiq"]
+
+[ext_resource type="Texture2D" uid="uid://cklghegqxf3ym" path="res://assets/car_controls.svg" id="1_7lr4u"]
+[ext_resource type="Script" uid="uid://db2aw1w6g8wfd" path="res://player_car/ui/brakes/brakes.gd" id="2_h8a02"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdyrw"]
+atlas = ExtResource("1_7lr4u")
+region = Rect2(35, 1461, 123, 180)
+
+[node name="Brakes" type="TextureButton" unique_id=717447461]
+offset_right = 161.0
+offset_bottom = 278.0
+button_mask = 3
+texture_normal = SubResource("AtlasTexture_rdyrw")
+stretch_mode = 3
+script = ExtResource("2_h8a02")
+property_path = NodePath("position:y")
+max_range = 64.0
+min_range = 0.0
+reset_speed = 512.0
+reset_stop_hardness = 5.0

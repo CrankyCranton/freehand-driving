@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://capsybk730q1g"]
+
+[ext_resource type="Script" uid="uid://co1ivdi4hesu2" path="res://ui/pause_menu.gd" id="1_50142"]
+[ext_resource type="Theme" uid="uid://c50o2rn8stmb1" path="res://ui/theme.theme" id="2_6ap7o"]
+[ext_resource type="Texture2D" uid="uid://i1xfr2uvuwy5" path="res://assets/pause.png" id="2_ejwgg"]
+[ext_resource type="FontFile" uid="uid://7p4jb7qdta5h" path="res://assets/redkost-comic/Redkost Comic.otf" id="2_fob5h"]
+[ext_resource type="Texture2D" uid="uid://do2xp4sssaf3g" path="res://assets/kenney_ui-pack/PNG/Blue/Double/button_rectangle_depth_gradient.png" id="3_npydk"]
+[ext_resource type="LabelSettings" uid="uid://b7qqwobhntf31" path="res://ui/font_medium.tres" id="4_6ap7o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_avurv"]
+font = ExtResource("2_fob5h")
+font_size = 96
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 16
+shadow_color = Color(0, 0, 0, 0.5019608)
+shadow_offset = Vector2(-4, 4)
+
+[sub_resource type="InputEventAction" id="InputEventAction_ejwgg"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_fob5h"]
+events = [SubResource("InputEventAction_ejwgg")]
+
+[sub_resource type="Animation" id="Animation_j3kxr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Screen:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Screen:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Screen/ContinueButton:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_npydk"]
+resource_name = "hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Screen:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Screen/ContinueButton:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Screen:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_6ap7o"]
+resource_name = "show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Screen:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Screen:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Screen/ContinueButton:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j3kxr"]
+_data = {
+&"RESET": SubResource("Animation_j3kxr"),
+&"hide": SubResource("Animation_npydk"),
+&"show": SubResource("Animation_6ap7o")
+}
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=235787422]
+process_mode = 3
+script = ExtResource("1_50142")
+
+[node name="Screen" type="ColorRect" parent="." unique_id=1264601506]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_6ap7o")
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Title" type="Label" parent="Screen" unique_id=1208224618]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -313.5
+offset_top = 136.0
+offset_right = 313.5
+offset_bottom = 237.0
+grow_horizontal = 2
+text = "Game Paused"
+label_settings = SubResource("LabelSettings_avurv")
+
+[node name="ContinueButton" type="TextureButton" parent="Screen" unique_id=262325505]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 40.0
+offset_right = 192.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+disabled = true
+texture_normal = ExtResource("3_npydk")
+
+[node name="Label" type="Label" parent="Screen/ContinueButton" unique_id=1668724379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Continue"
+label_settings = ExtResource("4_6ap7o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fullscreen" type="CheckBox" parent="Screen" unique_id=161865262]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -74.0
+offset_right = 239.0
+offset_bottom = -32.0
+grow_vertical = 0
+focus_mode = 0
+theme_override_constants/outline_size = 8
+text = "Fullscreen"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Screen" unique_id=1465544299]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -239.0
+offset_top = -86.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Screen/VBoxContainer2" unique_id=235907405]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Render Scale"
+horizontal_alignment = 1
+
+[node name="RenderScale" type="HSlider" parent="Screen/VBoxContainer2" unique_id=836587772]
+layout_mode = 2
+focus_mode = 0
+min_value = 0.2
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 9
+ticks_position = 3
+
+[node name="PauseButton" type="TextureButton" parent="." unique_id=1590293215]
+offset_right = 100.0
+offset_bottom = 100.0
+focus_mode = 0
+shortcut = SubResource("Shortcut_fob5h")
+texture_normal = ExtResource("2_ejwgg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=310162899]
+libraries/ = SubResource("AnimationLibrary_j3kxr")
+
+[connection signal="pressed" from="Screen/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="toggled" from="Screen/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="value_changed" from="Screen/VBoxContainer2/RenderScale" to="." method="_on_render_scale_value_changed"]
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

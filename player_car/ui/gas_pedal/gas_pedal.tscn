@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dsqfv3lmq5snb"]
+
+[ext_resource type="Texture2D" uid="uid://cklghegqxf3ym" path="res://assets/car_controls.svg" id="1_0b40k"]
+[ext_resource type="Script" uid="uid://c6qv81neehktf" path="res://player_car/ui/gas_pedal/gas_pedal.gd" id="2_pb5cp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cid83"]
+atlas = ExtResource("1_0b40k")
+region = Rect2(185, 1323, 163, 316)
+
+[node name="GasPedal" type="TextureButton" unique_id=50984151]
+offset_right = 188.0
+offset_bottom = 412.0
+button_mask = 3
+texture_normal = SubResource("AtlasTexture_cid83")
+stretch_mode = 3
+script = ExtResource("2_pb5cp")
+property_path = NodePath("position:y")
+max_range = 64.0
+min_range = 0.0
+reset_speed = 512.0
+reset_stop_hardness = 5.0

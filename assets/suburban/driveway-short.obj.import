@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dg2170xc6xqre"
+path="res://.godot/imported/driveway-short.obj-b76e3ec4147749974798642cf68d4b20.mesh"
+
+[deps]
+
+files=["res://.godot/imported/driveway-short.obj-b76e3ec4147749974798642cf68d4b20.mesh"]
+
+source_file="res://assets/suburban/driveway-short.obj"
+dest_files=["res://.godot/imported/driveway-short.obj-b76e3ec4147749974798642cf68d4b20.mesh", "res://.godot/imported/driveway-short.obj-b76e3ec4147749974798642cf68d4b20.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

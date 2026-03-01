@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bk7rglelglt2"]
+
+[ext_resource type="Script" uid="uid://0lullhtnelkl" path="res://player_car/camera/camera.gd" id="1_vs1as"]
+
+[node name="Camera" type="Camera3D" unique_id=600573638]
+current = true
+far = 100.0
+script = ExtResource("1_vs1as")

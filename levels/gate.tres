@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c1vjolwnd5oba"]
+
+[ext_resource type="Texture2D" uid="uid://b3h4nnnejda4x" path="res://assets/kenney_city-kit-roads/Models/OBJ format/Textures/colormap.png" id="1_wv756"]
+
+[resource]
+resource_name = "colormap"
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_wv756")

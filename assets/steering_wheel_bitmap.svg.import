@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://yp6xm1ql0oje"
+path="res://.godot/imported/steering_wheel_bitmap.svg-35f4e0d5b8b6696114a4293c08211d20.res"
+
+[deps]
+
+source_file="res://assets/steering_wheel_bitmap.svg"
+dest_files=["res://.godot/imported/steering_wheel_bitmap.svg-35f4e0d5b8b6696114a4293c08211d20.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

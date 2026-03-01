@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://boy3xhrwssa5g"]
+
+[ext_resource type="Script" uid="uid://cnpmoyxtvir8e" path="res://hurt_box/hurt_box.gd" id="1_0k1ci"]
+
+[node name="HurtBox" type="Area3D" unique_id=811004302]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_0k1ci")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1500421599]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

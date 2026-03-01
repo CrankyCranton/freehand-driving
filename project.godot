@@ -15,10 +15,20 @@ run/main_scene="uid://b102t46wsuadd"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://c1xof1qywwb2n"
+
 [display]
 
-window/size/mode=3
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://7ieirx1mh5n7"
+mouse_cursor/custom_image_hotspot=Vector2(32, 32)
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player Car"
 
 [physics]
 
