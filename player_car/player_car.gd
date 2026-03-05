@@ -9,7 +9,7 @@ signal crashed
 @export var max_steer := 45.0
 @export var brake_power := 0.1
 
-var start_time := Time.get_ticks_msec()
+var current_time := 0.0
 
 @onready var mass_center: Marker3D = $MassCenter
 @onready var steering_wheel: SteeringWheel = %SteeringWheel
@@ -27,7 +27,10 @@ func _ready() -> void:
 	center_of_mass = mass_center.position
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	#if Input.is_action_pressed(&"ui_end"):
+		#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	current_time += delta
 	time.text = "Time: " + get_time()
 
 
@@ -92,11 +95,10 @@ func respawn() -> void:
 
 
 func get_time() -> String:
-	var mseconds := (Time.get_ticks_msec() - start_time)
-	var seconds := mseconds / 1000.0
+	var mseconds := int(current_time * 1000.0)
 	var fract := "%02d" % (mseconds % 1000)
 	fract = fract.left(2)
-	return "%02d:%02d.%s" % [floori(seconds / 60.0), int(seconds) % 60, fract]
+	return "%02d:%02d.%s" % [floori(current_time / 60.0), int(current_time) % 60, fract]
 
 
 func hide_time() -> void:

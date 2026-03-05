@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bijojeafv8k0p"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kogck"]
+top_radius = 0.05
+bottom_radius = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kogck"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_574oa"]
+material = SubResource("StandardMaterial3D_kogck")
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tn76l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_werwd"]
+material = SubResource("StandardMaterial3D_tn76l")
+size = Vector3(0.5, 0.1, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_werwd"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_of21v"]
+material = SubResource("StandardMaterial3D_werwd")
+top_radius = 0.55
+bottom_radius = 0.55
+height = 0.09
+
+[node name="NoEntrySign" type="Marker3D" unique_id=121938835]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=529194914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CylinderMesh_kogck")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1405129149]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.6, 0.05)
+mesh = SubResource("CylinderMesh_574oa")
+
+[node name="Label3D" type="Label3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1624633315]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.059999995, -0.27508187)
+pixel_size = 0.003
+outline_modulate = Color(0.6841424, 0, 0, 1)
+text = "NO"
+font_size = 96
+outline_size = 16
+
+[node name="Label3D2" type="Label3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1507530436]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.06, 0.19999993)
+pixel_size = 0.003
+outline_modulate = Color(0.6841424, 0, 0, 1)
+text = "ENTRY"
+font_size = 96
+outline_size = 16
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1873950241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("BoxMesh_werwd")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=946427485]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.6, 0.05)
+mesh = SubResource("CylinderMesh_of21v")

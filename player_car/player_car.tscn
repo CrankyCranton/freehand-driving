@@ -425,7 +425,7 @@ grow_vertical = 0
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 109.0
-offset_right = 313.0
+offset_right = 336.0
 offset_bottom = 521.0
 
 [node name="Brakes" parent="UI/Control" unique_id=717447461 instance=ExtResource("6_cid83")]

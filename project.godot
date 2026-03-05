@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="The Texting While Driving Simulator"
+config/name="Freehand Driving"
 run/main_scene="uid://b102t46wsuadd"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://u65qfy2clptc"
 
 [autoload]
 

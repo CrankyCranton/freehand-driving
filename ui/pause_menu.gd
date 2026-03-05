@@ -37,3 +37,7 @@ func _on_fullscreen_toggled(toggled_on: bool) -> void:
 func _on_render_scale_value_changed(value: float) -> void:
 	RenderingServer.viewport_set_scaling_3d_scale(get_viewport().get_viewport_rid(), value)
 	Global.render_scale = value
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
